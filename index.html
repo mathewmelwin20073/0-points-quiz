@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0' Points Quiz - Live Event Manager</title>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== REGISTRATION SCREEN ==================== -->
+  <section id="register-screen" class="screen active">
+    <div class="setup-container">
+      
+      <!-- Team Registration Panel -->
+      <div class="glass-card setup-box">
+        <div class="brand">
+          <div class="brand-logo">0</div>
+          <h1 class="brand-title">0' Points Quiz</h1>
+        </div>
+        <p class="setup-subtitle">Setup teams and register participants to begin.</p>
+        
+        <div class="form-group">
+          <h3 class="admin-section-title">Register Team</h3>
+          <label for="reg-team-name">Team Name</label>
+          <input type="text" id="reg-team-name" placeholder="e.g. Cyber Knights">
+        </div>
+        
+        <div class="form-group">
+          <label for="reg-team-members">Members (3 to 4, comma-separated)</label>
+          <input type="text" id="reg-team-members" placeholder="e.g. Alice, Bob, Charlie, David">
+        </div>
+        
+        <button id="btn-add-team" class="btn btn-primary">Add Team</button>
+        
+        <div class="form-group" style="margin-top: 16px;">
+          <h3 class="admin-section-title">Or Auto-Group Individuals</h3>
+          <label for="bulk-participants">Enter Participant Names (one per line)</label>
+          <textarea id="bulk-participants" rows="5" placeholder="John Doe&#10;Jane Smith&#10;Alan Turing"></textarea>
+        </div>
+        
+        <button id="btn-auto-group" class="btn btn-secondary">Form Teams Automatically</button>
+      </div>
+      
+      <!-- Registered Teams Live Roster -->
+      <div class="glass-card setup-box" style="justify-content: space-between;">
+        <div>
+          <h2 class="setup-title">Registered Teams</h2>
+          <p class="setup-subtitle">Manage the roster before starting the quiz event.</p>
+          <div id="registered-teams-list" class="registered-list">
+            <!-- Dynamically populated -->
+            <div class="text-center text-secondary" style="padding: 40px 0;">No teams registered yet.</div>
+          </div>
+        </div>
+        
+        <div class="mt-12">
+          <button id="btn-start-quiz" class="btn btn-accent w-full" style="font-size: 1.2rem; padding: 14px;">
+            Start Quiz Event ⚡
+          </button>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ==================== MAIN GAME SCREEN ==================== -->
+  <section id="quiz-screen" class="screen">
+    
+    <!-- Left Side: Main Board & Turn Info -->
+    <div class="board-container">
+      
+      <!-- Main Game Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-logo">0</div>
+          <div>
+            <h1 class="brand-title" style="font-size: 1.4rem;">0' Points Quiz</h1>
+            <p style="font-size: 0.75rem; color: var(--text-secondary);">Score starts at 1000. Lower is better. Target is 0.</p>
+          </div>
+        </div>
+        
+        <div class="header-controls">
+          <!-- Audio Switch -->
+          <label class="switch-container">
+            <span>🔊 Sounds</span>
+            <label class="switch">
+              <input type="checkbox" id="audio-switch" checked>
+              <span class="slider"></span>
+            </label>
+          </label>
+
+          <!-- MCQ Mode Switch -->
+          <label class="switch-container" title="Enables multiple choice questions instead of direct input.">
+            <span>❓ MCQ Mode</span>
+            <label class="switch">
+              <input type="checkbox" id="mcq-switch" checked>
+              <span class="slider"></span>
+            </label>
+          </label>
+
+          <!-- Auto-Verify Switch -->
+          <label class="switch-container" title="Requires teams to type their answers, checking correctness automatically.">
+            <span>✍️ Auto-Verify</span>
+            <label class="switch">
+              <input type="checkbox" id="autovalidate-switch">
+              <span class="slider"></span>
+            </label>
+          </label>
+          
+          <!-- Projector Toggle -->
+          <button id="btn-toggle-projector" class="btn btn-secondary">
+            🖥️ Projector View
+          </button>
+          
+          <!-- Admin Switch -->
+          <button id="btn-toggle-admin" class="btn btn-primary">
+            ⚙️ Control Panel
+          </button>
+        </div>
+      </header>
+      
+      <!-- Active Turn Status Banner -->
+      <div class="active-turn-banner">
+        <div class="turn-text">
+          <span>Active Turn: </span>
+          <span id="active-turn-team-name" class="turn-team-name">Team Name</span>
+        </div>
+        <div id="active-turn-selector-lbl" class="meta-badge" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">
+          Choosing Question...
+        </div>
+      </div>
+      
+      <!-- The Grid (4 columns x 4 rows) -->
+      <div id="quiz-board-grid" class="quiz-board-grid">
+        <!-- Dynamically populated categories and point cards -->
+      </div>
+      
+    </div>
+    
+    <!-- Right Side: Leaderboard Panel -->
+    <div class="glass-card sidebar-panel">
+      <h2 class="leaderboard-title">
+        🏆 Leaderboard
+      </h2>
+      
+      <div id="leaderboard-list" class="leaderboard-list">
+        <!-- Dynamically populated teams sorted by lowest score -->
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- ==================== QUESTION DISPLAY MODAL ==================== -->
+  <div id="question-modal" class="overlay-modal">
+    <div class="glass-card question-presenter-card">
+      
+      <!-- Header meta info -->
+      <div class="q-presenter-header">
+        <div class="q-meta-info" style="align-items: center;">
+          <span id="modal-category" class="meta-badge category-badge">Category</span>
+          <span id="modal-points" class="meta-badge points-badge">00 Points</span>
+          <!-- Double Down Controls -->
+          <button id="btn-double-down" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem; border-color: var(--accent-gold); color: var(--accent-gold); border-radius: var(--border-radius-sm);">🔥 Double Down</button>
+          <span id="badge-double-down" class="meta-badge" style="display: none; border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(218, 165, 32, 0.1);">🔥 DOUBLE DOWN ACTIVE</span>
+        </div>
+        <div class="timer-container" style="align-items: center; gap: 12px;">
+          <span>⏳ Time:</span>
+          <div class="timer-ring-container">
+            <svg class="timer-ring" width="60" height="60">
+              <circle class="timer-ring-circle-bg" stroke="hsla(210, 40%, 98%, 0.1)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30" />
+              <circle id="timer-ring-circle" stroke="var(--accent-cyan)" stroke-width="4" stroke-linecap="round" fill="transparent" r="26" cx="30" cy="30" />
+            </svg>
+            <span id="timer-indicator" class="timer-indicator">30</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Attempter Team Info -->
+      <div class="attempter-banner">
+        <span>Attempting: </span>
+        <span id="modal-attempting-team" class="attempter-team-name">Team Alphabyte</span>
+      </div>
+      
+      <!-- Question Prompt Area -->
+      <div class="question-display-area">
+        <p id="modal-question-text" class="q-text-prompt">Question text will be rendered here...</p>
+        <p id="modal-hint-text" class="hint-text-box">Hint will show here...</p>
+      </div>
+      
+      <!-- MCQ Options Container (Visible in MCQ mode) -->
+      <div id="mcq-options-container" class="mcq-options-grid" style="display: none;">
+        <!-- Dynamically populated MCQ button options -->
+      </div>
+
+      <!-- Typed Answer Input Group (Visible in Auto-Verify mode) -->
+      <div id="typed-answer-group" class="typed-answer-container" style="display: none;">
+        <input type="text" id="modal-answer-input" class="typed-answer-input" placeholder="Type team's answer here...">
+        <button id="btn-submit-answer" class="typed-answer-submit-btn">Submit Answer 🚀</button>
+      </div>
+
+      <!-- Answer Reveal -->
+      <div class="answer-reveal-area">
+        <button id="btn-reveal-answer" class="btn btn-secondary">Reveal Answer 👀</button>
+        <div id="modal-answer-text" class="q-answer-revealed">Revealed Answer Text</div>
+      </div>
+      
+      <!-- Action Controls -->
+      <div class="action-buttons-grid">
+        <button id="btn-correct" class="btn btn-correct">Correct (-points)</button>
+        <button id="btn-incorrect" class="btn btn-incorrect">Incorrect (+points)</button>
+        <button id="btn-pass" class="btn btn-pass">Pass Question ➡️</button>
+        <button id="btn-discard" class="btn btn-secondary btn-danger">Discard Question 🗑️</button>
+        <button id="btn-close-question" class="btn btn-secondary" style="display: none; grid-column: span 4;">Close Modal ✕</button>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN CONTROL PANEL DRAWER ==================== -->
+  <div id="admin-drawer" class="admin-drawer">
+    <div class="admin-drawer-header">
+      <h2 class="outfit-font">🔧 Event Admin</h2>
+      <button id="btn-close-admin" class="btn btn-secondary btn-circle">✕</button>
+    </div>
+    
+    <div class="admin-drawer-content">
+      
+      <!-- Quick Score Adjustments -->
+      <div>
+        <h3 class="admin-section-title">Manual Score Override</h3>
+        <div id="admin-teams-list">
+          <!-- Dynamically populated teams list -->
+        </div>
+      </div>
+      
+      <!-- Event Log -->
+      <div>
+        <h3 class="admin-section-title">Event Log History</h3>
+        <div id="admin-history-log" class="history-log-box">
+          <!-- Monospace timeline events -->
+        </div>
+      </div>
+
+      <!-- Custom Question Set -->
+      <div>
+        <h3 class="admin-section-title">📂 Custom Questions Set</h3>
+        <div class="form-group" style="gap: 12px;">
+          <button id="btn-download-template" class="btn btn-secondary w-full" style="padding: 8px; font-size: 0.85rem;">📥 Download JSON Template</button>
+          <label for="admin-questions-file" class="btn btn-primary w-full" style="padding: 8px; font-size: 0.85rem; cursor: pointer; text-align: center; display: block;">
+            📤 Upload custom questions (.json)
+            <input type="file" id="admin-questions-file" accept=".json" style="display: none;">
+          </label>
+        </div>
+      </div>
+
+      <!-- Game Report Export -->
+      <div>
+        <h3 class="admin-section-title">📊 Game Reports</h3>
+        <button id="btn-export-report" class="btn btn-accent w-full" style="padding: 12px;">
+          📊 Export CSV Game Report
+        </button>
+      </div>
+      
+      <!-- Game Reset -->
+      <div style="margin-top: auto; border-top: 1px solid var(--border-light); padding-top: 20px;">
+        <button id="btn-reset-game" class="btn btn-danger w-full" style="padding: 12px;">
+          Reset Game (Delete All Teams) ⚠️
+        </button>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- ==================== WINNER ANNOUNCEMENT MODAL ==================== -->
+  <div id="winner-modal" class="winner-modal">
+    <div class="winner-card">
+      <div class="winner-trophy">🏆</div>
+      <h1 class="outfit-font" style="font-size: 3rem; font-weight: 900; margin-bottom: 10px;">QUIZ CHAMPIONS</h1>
+      <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 30px;">
+        A team reached exactly 0 points and conquered the quiz board!
+      </p>
+      <div id="winner-names" class="winner-names">Team Cyber Knights</div>
+      <button id="btn-winner-restart" class="btn btn-primary" style="padding: 14px 28px; font-size: 1.1rem;">
+        Play Again 🔄
+      </button>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
