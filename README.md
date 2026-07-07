@@ -4,7 +4,7 @@ Welcome to the **0' Points Quiz Application**, a premium, interactive frontend w
 
 The application streamlines scoring mechanics, turn rotations, team registrations, question passing, and live rankings, providing a smooth experience for coordinators and high readability for spectators via a dedicated **Projector View**.
 
-![0' Points Quiz Dashboard Preview](Screen Recording 2026-07-07 172404)
+
 
 ---
 
