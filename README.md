@@ -4,6 +4,13 @@ Welcome to the **0' Points Quiz Application**, a premium, interactive frontend w
 
 The application streamlines scoring mechanics, turn rotations, team registrations, question passing, and live rankings, providing a smooth experience for coordinators and high readability for spectators via a dedicated **Projector View**.
 
+<img width="960" height="472" alt="Screenshot 2026-07-07 171327" src="https://github.com/user-attachments/assets/53b90e26-fe1a-4a74-80f7-a19c86238af4" />
+<img width="960" height="473" alt="Screenshot 2026-07-07 171343" src="https://github.com/user-attachments/assets/4307ef1b-b22e-4475-89d9-e70650a40031" />
+<img width="960" height="472" alt="Screenshot 2026-07-07 173327" src="https://github.com/user-attachments/assets/ad7a9d76-b657-4dc2-b056-5b07bd8fc0aa" />
+<img width="958" height="473" alt="Screenshot 2026-07-07 173411" src="https://github.com/user-attachments/assets/e8607076-792a-4af5-9e03-3a2f1c274d28" />
+<img width="958" height="473" alt="Screenshot 2026-07-07 173448" src="https://github.com/user-attachments/assets/3c70da2b-12f8-4add-8ef2-c16f0884d68a" />
+
+
 
 
 ---
